@@ -721,6 +721,23 @@ st.caption(
     f'of {len(df):,} survey responses.'
 )
 
+# ============================================================
+# CHART SETTINGS
+# ============================================================
+
+# Compensation column
+compensation_column = 'Converted Total Compensation'
+
+# Chart color palette
+chart_palette = px.colors.qualitative.Set3
+
+# Categories that require horizontal bar charts
+horizontal_groups = [
+    'Country',
+    'Industry',
+    'Functional area of job',
+    'State'
+]
 
 # ============================================================
 # KPI STRIP
