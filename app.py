@@ -22,7 +22,7 @@ st.set_page_config(
 @st.cache_data
 def load_data() -> pd.DataFrame:
 
-    file_path = Path(__file__).parent / 'streamlined_df.xlsx'
+    file_path = Path(__file__).parent / 'Final_Salary_Dataset.xlsx'
 
     data = pd.read_excel(
         file_path,
