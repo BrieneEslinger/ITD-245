@@ -16,7 +16,13 @@ st.set_page_config(
     layout='wide'
 )
 
+'''
+Changes to original file
 
+
+
+
+'''
 # ---------- Load Final Processed Dataset ----------
 
 @st.cache_data
@@ -58,151 +64,552 @@ def load_data() -> pd.DataFrame:
 df = load_data()
 
 
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
 # ---------- Chart Builders ----------
 
-# Bar Chart: Count of Records
-def make_filtered_count_bar(
-    df: pd.DataFrame,
-    group_by: str
-) -> Figure:
-
+# Bar Chart: Count of Records by Race
+def make_race_count_bar(df: pd.DataFrame) -> Figure:
     if df.empty:
         return px.bar()
 
-    agg = (
-        df.groupby(group_by)
-        .size()
-        .reset_index(name='Count')
-        .sort_values('Count', ascending=False)
-    )
+    agg = df.groupby('Race').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
 
-    fig = px.bar(
+    return px.bar(
         agg,
-        x=group_by,
+        x='Race',
         y='Count',
-        color=group_by,
+        color='Race',
         text_auto=',',
-        title=f'Number of Survey Responses by {group_by}',
+        title='Number of Survey Responses by Race',
         labels={'Count': 'Number of Responses'},
         color_discrete_sequence=px.colors.qualitative.Set3
     )
 
-    fig.update_layout(showlegend=False)
 
-    return fig
-
-
-# Pie Chart: Count of Records
-def make_filtered_count_pie(
-    df: pd.DataFrame,
-    group_by: str
-) -> Figure:
-
+# Pie Chart: Count of Records by Race
+def make_race_count_pie(df: pd.DataFrame) -> Figure:
     if df.empty:
         return px.pie()
 
-    agg = (
-        df.groupby(group_by)
-        .size()
-        .reset_index(name='Count')
-    )
+    agg = df.groupby('Race').size().reset_index(name='Count')
 
-    fig = px.pie(
+    return px.pie(
         agg,
-        names=group_by,
+        names='Race',
         values='Count',
-        color=group_by,
-        title=f'Percentage of Survey Responses by {group_by}',
+        color='Race',
+        title='Percentage of Survey Responses by Race',
         color_discrete_sequence=px.colors.qualitative.Set3
     )
 
-    fig.update_traces(
-        textinfo='percent',
-        hovertemplate=(
-            '%{label}<br>'
-            'Responses: %{value:,}<br>'
-            'Percentage: %{percent}'
-        )
+# Bar Chart: Average Total Compensation by Race
+def make_race_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Race')['Converted Total Compensation']
+        .mean()
+        .reset_index()
     )
 
-    return fig
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Race',
+        y='Converted Total Compensation',
+        color='Race',
+        text_auto='.3s',
+        title='Average Total Compensation by Race',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
 
 
-# Bar Chart: Sum of Total Compensation
-def make_filtered_compensation_bar(
-    df: pd.DataFrame,
-    group_by: str
-) -> Figure:
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by age
+def make_age_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Age').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Age',
+        y='Count',
+        color='Age',
+        text_auto=',',
+        title='Number of Survey Responses by Age',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Age
+def make_age_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Age').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Age',
+        values='Count',
+        color='Age',
+        title='Percentage of Survey Responses by Age',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Age
+def make_age_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Age')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Age',
+        y='Converted Total Compensation',
+        color='Age',
+        text_auto='.3s',
+        title='Average Total Compensation by Age',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by Gender
+def make_gender_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Gender').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Gender',
+        y='Count',
+        color='Gender',
+        text_auto=',',
+        title='Number of Survey Responses by Gender',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Gender
+def make_gender_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Gender').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Gender',
+        values='Count',
+        color='Gender',
+        title='Percentage of Survey Responses by Gender',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Gender
+def make_gender_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Gender')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Gender',
+        y='Converted Total Compensation',
+        color='Gender',
+        text_auto='.3s',
+        title='Average Total Compensation by Gender',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by Years of Experience
+def make_experience_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Years of experience').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Years of experience',
+        y='Count',
+        color='Years of experience',
+        text_auto=',',
+        title='Number of Survey Responses by Years of experience',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Years of experience
+def make_experience_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Years of experience').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Years of experience',
+        values='Count',
+        color='Years of experience',
+        title='Percentage of Survey Responses by Years of experience',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Years of experience
+def make_experience_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Years of experience')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Years of experience',
+        y='Converted Total Compensation',
+        color='Years of experience',
+        text_auto='.3s',
+        title='Average Total Compensation by Years of experience',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by Country
+def make_country_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Country').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Country',
+        y='Count',
+        color='Country',
+        text_auto=',',
+        title='Number of Survey Responses by Country',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Country
+def make_country_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Country').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Country',
+        values='Count',
+        color='Country',
+        title='Percentage of Survey Responses by Country',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Country
+def make_country_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Country')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Country',
+        y='Converted Total Compensation',
+        color='Country',
+        text_auto='.3s',
+        title='Average Total Compensation by Country',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by Industry
+def make_industry_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Industry').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Industry',
+        y='Count',
+        color='Industry',
+        text_auto=',',
+        title='Number of Survey Responses by Industry',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Industry
+def make_industry_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Industry').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Industry',
+        values='Count',
+        color='Industry',
+        title='Percentage of Survey Responses by Industry',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Industry
+def make_industry_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Industry')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Industry',
+        y='Converted Total Compensation',
+        color='Industry',
+        text_auto='.3s',
+        title='Average Total Compensation by Industry',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+st.set_page_config(
+    page_title='Salary Analysis Dashboard',
+    layout='wide'
+)
+
+# ---------- Chart Builders ----------
+
+# Bar Chart: Count of Records by Functional area of job
+def make_function_count_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = df.groupby('Functional area of job').size().reset_index(name='Count')
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
+        agg,
+        x='Functional area of job',
+        y='Count',
+        color='Functional area of job',
+        text_auto=',',
+        title='Number of Survey Responses by Functional area of job',
+        labels={'Count': 'Number of Responses'},
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+
+# Pie Chart: Count of Records by Functional area of job
+def make_function_count_pie(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.pie()
+
+    agg = df.groupby('Functional area of job').size().reset_index(name='Count')
+
+    return px.pie(
+        agg,
+        names='Functional area of job',
+        values='Count',
+        color='Functional area of job',
+        title='Percentage of Survey Responses by Functional area of job',
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Average Total Compensation by Functional area of job
+def make_function_compensation_bar(df: pd.DataFrame) -> Figure:
+    if df.empty:
+        return px.bar()
+
+    agg = (
+        df.groupby('Functional area of job')['Converted Total Compensation']
+        .mean()
+        .reset_index()
+    )
+
+    agg = agg.sort_values(
+        'Converted Total Compensation',
+        ascending=False
+    )
+
+    return px.bar(
+        agg,
+        x='Functional area of job',
+        y='Converted Total Compensation',
+        color='Functional area of job',
+        text_auto='.3s',
+        title='Average Total Compensation by Functional area of job',
+        labels={
+            'Converted Total Compensation': 'Average Compensation ($)'
+        },
+        color_discrete_sequence=px.colors.qualitative.Set3
+    )
+
+# Bar Chart: Count of Records by U.S. State
+def make_state_count_bar(df: pd.DataFrame) -> Figure:
+
+    # Filter for United States only
+    df = df[df['Country'] == 'United States']
 
     if df.empty:
         return px.bar()
 
     agg = (
-        df.groupby(group_by)['Converted Total Compensation']
-        .sum()
-        .reset_index()
-        .sort_values(
-            'Converted Total Compensation',
-            ascending=False
-        )
+        df.groupby('State')
+        .size()
+        .reset_index(name='Count')
     )
 
-    fig = px.bar(
+    agg = agg.sort_values('Count', ascending=False)
+
+    return px.bar(
         agg,
-        x=group_by,
-        y='Converted Total Compensation',
-        color=group_by,
-        text_auto='.3s',
-        title=f'Sum of Total Compensation by {group_by}',
+        x='State',
+        y='Count',
+        color='State',
+        text_auto=',',
+        title='Number of Survey Responses by U.S. State',
         labels={
-            'Converted Total Compensation':
-            'Total Compensation ($)'
+            'Count': 'Number of Responses',
+            'State': 'U.S. State'
         },
         color_discrete_sequence=px.colors.qualitative.Set3
     )
 
-    fig.update_layout(
-        showlegend=False,
-        yaxis_tickprefix='$'
-    )
-
-    return fig
 
 
-# Pie Chart: Sum of Total Compensation
-def make_filtered_compensation_pie(
-    df: pd.DataFrame,
-    group_by: str
-) -> Figure:
 
-    if df.empty:
-        return px.pie()
 
-    agg = (
-        df.groupby(group_by)['Converted Total Compensation']
-        .sum()
-        .reset_index()
-    )
-
-    fig = px.pie(
-        agg,
-        names=group_by,
-        values='Converted Total Compensation',
-        color=group_by,
-        title=f'Percentage of Total Compensation by {group_by}',
-        color_discrete_sequence=px.colors.qualitative.Set3
-    )
-
-    fig.update_traces(
-        textinfo='percent',
-        hovertemplate=(
-            '%{label}<br>'
-            'Compensation: $%{value:,.2f}<br>'
-            'Percentage: %{percent}'
-        )
-    )
-
-    return fig
 
 
 # ---------- Sidebar Filters ----------
